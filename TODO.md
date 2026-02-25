@@ -11,6 +11,7 @@
   - [x] Implement Hero section with gaming animations
   - [x] Implement About and Education sections
   - [x] Implement Projects showcase with image search integration
+  - [x] Add user-provided project screenshots
   - [x] Implement Skills categorization
   - [x] Implement Contact section
 - [x] Step 4: Routing and Navigation

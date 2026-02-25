@@ -29,7 +29,7 @@ A professional, responsive portfolio website for Om Fukat, a Full-Stack Software
 - Secondary School Certificate - St. Joseph High School, Nagpur (01/2020 - 01/2021)
 
 ### 2.4 Projects Showcase
-Display the following projects with descriptions:
+Display the following projects with descriptions and screenshots:
 
 **Enterprise AI Knowledge Hub (RAG System)** (11/2025 - Present)
 - Architected full-stack Retrieval-Augmented Generation system using AWS Bedrock Claude 3.5 Sonnet
@@ -44,6 +44,7 @@ Display the following projects with descriptions:
 - Developed PWA for 10,000+ farmers with <1s load times
 - Implemented Supabase serverless backend with secure file storage
 - Link: https://app-8k9ebgnvqw3l.appmedo.com/
+- Screenshot: Farmer App.png
 
 **Privacy-First RAG System**
 - Engineered local, zero-data-leakage RAG for document querying
@@ -56,6 +57,7 @@ Display the following projects with descriptions:
 **AI Fake Job Detector**
 - Built CNN-LSTM-Attention model achieving 87% accuracy
 - Developed self-learning knowledge base reducing verification time from 15 minutes to 30 seconds
+- Screenshots: Screenshot 2026-02-21 125539.png, Fake Job V1.png
 
 ### 2.5 Skills Section
 Organize skills by categories:
@@ -92,3 +94,7 @@ Organize skills by categories:
 
 ## 4. Reference Files
 1. Resume file: Om Fukat resume (uploaded by user)
+2. Project screenshots:
+   - Screenshot 2026-02-21 125539.png (AI Fake Job Detector)
+   - Fake Job V1.png (AI Fake Job Detector)
+   - Farmer App.png (Farmer App)

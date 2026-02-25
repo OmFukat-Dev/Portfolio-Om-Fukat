@@ -27,7 +27,7 @@ const projects = [
     title: 'Farmer App',
     period: 'Production',
     description: 'Developed PWA for 10,000+ farmers with <1s load times. Implemented Supabase serverless backend with secure file storage.',
-    image: 'https://miaoda-site-img.s3cdn.medo.dev/images/KLing_597e29fa-f048-476a-aa79-42f1fb1cbb35.jpg',
+    image: 'https://miaoda-conversation-file.s3cdn.medo.dev/user-9vd1llfieeps/conv-9vd2mv4ptpmo/20260225/file-9vfthv3nxyio.png',
     tags: ['PWA', 'Supabase', 'React', 'Storage'],
     link: 'https://app-8k9ebgnvqw3l.appmedo.com/',
     icon: Code,
@@ -54,8 +54,17 @@ const projects = [
     title: 'AI Fake Job Detector',
     period: '2024',
     description: 'Built CNN-LSTM-Attention model achieving 87% accuracy. Developed self-learning knowledge base reducing verification time significantly.',
-    image: 'https://miaoda-site-img.s3cdn.medo.dev/images/KLing_2fadc8fc-2690-4cbf-b4aa-ff0f34bb497c.jpg',
+    image: 'https://miaoda-conversation-file.s3cdn.medo.dev/user-9vd1llfieeps/conv-9vd2mv4ptpmo/20260225/file-9vftgjqx9ce8.png',
     tags: ['LSTM', 'Attention', 'TensorFlow', 'NLP'],
+    icon: Code,
+    link: '#',
+  },
+  {
+    title: 'JobVerification AI',
+    period: '2024',
+    description: 'Real-time job verification system that scrapes and analyzes 200+ company career pages to ensure job authenticity with 85%+ success rate.',
+    image: 'https://miaoda-conversation-file.s3cdn.medo.dev/user-9vd1llfieeps/conv-9vd2mv4ptpmo/20260225/file-9vftgjqx8n40.png',
+    tags: ['Web Scraping', 'AI Verification', 'Python', 'React'],
     icon: Code,
     link: '#',
   },
@@ -111,14 +120,6 @@ export function Projects() {
                 <p className="text-sm text-muted-foreground leading-relaxed flex-1">
                   {project.description}
                 </p>
-                
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {project.tags.map(tag => (
-                    <span key={tag} className="text-[10px] px-2 py-1 rounded bg-muted text-muted-foreground font-mono">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
 
                 <div className="flex items-center gap-4 pt-4 mt-auto">
                   <Button variant="outline" size="sm" asChild className="flex-1 hover:bg-primary/10 border-border group/btn">
