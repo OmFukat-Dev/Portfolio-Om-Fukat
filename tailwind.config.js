@@ -136,13 +136,25 @@ export default {
                         opacity: '1',
                         transform: 'translateX(0)'
                     }
+                },
+                'bounce-subtle': {
+                    '0%, 100%': {
+                        transform: 'translateY(-5%)',
+                        'animation-timing-function': 'cubic-bezier(0.8, 0, 1, 1)'
+                    },
+                    '50%': {
+                        transform: 'translateY(0)',
+                        'animation-timing-function': 'cubic-bezier(0, 0, 0.2, 1)'
+                    }
                 }
             },
             animation: {
                 'accordion-down': 'accordion-down 0.2s ease-out',
                 'accordion-up': 'accordion-up 0.2s ease-out',
                 'fade-in': 'fade-in 0.5s ease-out',
-                'slide-in': 'slide-in 0.5s ease-out'
+                'slide-in': 'slide-in 0.5s ease-out',
+                'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                'bounce-subtle': 'bounce-subtle 3s ease-in-out infinite'
             }
         }
     },
