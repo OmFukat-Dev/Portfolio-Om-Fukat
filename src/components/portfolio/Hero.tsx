@@ -62,36 +62,37 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="relative hidden md:block"
         >
-          <div className="relative z-10 rounded-2xl overflow-hidden border border-white/10 glass-card aspect-square max-w-md mx-auto group">
-            {/* Using a placeholder character illustration or abstract tech image */}
+          <div className="relative z-10 rounded-full overflow-hidden border-4 border-primary/30 aspect-square max-w-md mx-auto group shadow-[0_0_60px_rgba(34,211,238,0.3)]">
             <img 
-              src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop" 
-              alt="Gaming Technology"
-              className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700"
+              src="https://miaoda-conversation-file.s3cdn.medo.dev/user-9vd1llfieeps/conv-9vd2mv4ptpmo/20260225/file-9vfxjve004qo.png" 
+              alt="Om Fukat - Software Engineer"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
             
-            {/* Floating UI Elements */}
+            {/* Floating Tech Labels */}
             <motion.div 
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-6 -right-4 p-4 glass-card rounded-xl border-primary/30"
+              className="absolute top-6 -right-4 px-4 py-2 glass-card rounded-xl border-primary/50 shadow-lg"
             >
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-ping" />
-                <span className="text-xs font-mono">SYSTEM_ONLINE</span>
-              </div>
+              <span className="text-xs font-bold text-primary tracking-wider">FAST API</span>
             </motion.div>
 
             <motion.div 
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute bottom-6 -left-4 p-4 glass-card rounded-xl border-secondary/30"
+              className="absolute top-1/3 -left-6 px-4 py-2 glass-card rounded-xl border-secondary/50 shadow-lg"
             >
-              <div className="space-y-1">
-                <span className="text-xs font-mono block text-secondary">ACTIVE_SESSIONS</span>
-                <span className="text-xl font-bold">10,000+</span>
-              </div>
+              <span className="text-xs font-bold text-secondary tracking-wider">AWS BEDROCK</span>
+            </motion.div>
+
+            <motion.div 
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+              className="absolute bottom-1/4 -left-4 px-4 py-2 glass-card rounded-xl border-accent/50 shadow-lg"
+            >
+              <span className="text-xs font-bold text-accent tracking-wider">PYTORCH</span>
             </motion.div>
           </div>
         </motion.div>
