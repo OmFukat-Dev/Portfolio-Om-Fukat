@@ -154,7 +154,8 @@ export default {
                 'fade-in': 'fade-in 0.5s ease-out',
                 'slide-in': 'slide-in 0.5s ease-out',
                 'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                'bounce-subtle': 'bounce-subtle 3s ease-in-out infinite'
+                'bounce-subtle': 'bounce-subtle 3s ease-in-out infinite',
+                'spin-slow': 'spin 20s linear infinite'
             }
         }
     },

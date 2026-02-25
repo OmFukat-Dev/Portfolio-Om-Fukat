@@ -17,7 +17,7 @@ A professional, responsive portfolio website for Om Fukat, a Full-Stack Software
 - Contact information: Email (omfukat28@gmail.com), Phone (8080853471), Location (Nagpur, Maharashtra)
 - GitHub profile link: github.com/OmFukat-Dev
 - Gaming-inspired visual elements and animations
-- **Profile photo: Display image.png as the professional headshot**
+- **Profile photo: Display Gemini_Generated_Image_z4wghzz4wghzz4wg (1) (3).png as the professional headshot in a circular frame with decorative design elements outside the circle border**
 
 ### 2.2 About Section
 - Professional summary: Motivated Full-Stack Software Engineer with hands-on experience building scalable web applications, AI-driven RAG systems, and deep learning models using React, FastAPI, PyTorch, TensorFlow, and AWS
@@ -95,7 +95,7 @@ Organize skills by categories:
 
 ## 4. Reference Files
 1. Resume file: Om Fukat resume (uploaded by user)
-2. Profile photo: image.png (to be displayed in Hero Section)
+2. Profile photo: Gemini_Generated_Image_z4wghzz4wghzz4wg (1) (3).png (to be displayed in Hero Section with circular frame and decorative border designs)
 3. Project screenshots:
    - Screenshot 2026-02-21 125539.png (AI Fake Job Detector)
    - Fake Job V1.png (AI Fake Job Detector)

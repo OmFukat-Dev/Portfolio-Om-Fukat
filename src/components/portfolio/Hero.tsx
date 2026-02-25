@@ -62,13 +62,45 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="relative hidden md:block"
         >
+          {/* Decorative Rings */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="absolute w-[110%] h-[110%] rounded-full border-2 border-dashed border-primary/20 animate-spin-slow" style={{ animationDuration: '20s' }} />
+            <div className="absolute w-[120%] h-[120%] rounded-full border border-secondary/10" />
+            <div className="absolute w-[130%] h-[130%] rounded-full border border-accent/10" />
+          </div>
+
+          {/* Orbiting Dots */}
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0 w-full h-full"
+          >
+            <div className="absolute top-0 left-1/2 w-3 h-3 -ml-1.5 -mt-1.5 rounded-full bg-primary shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
+            <div className="absolute bottom-0 left-1/2 w-3 h-3 -ml-1.5 -mb-1.5 rounded-full bg-secondary shadow-[0_0_10px_rgba(167,139,250,0.8)]" />
+          </motion.div>
+
+          <motion.div
+            animate={{ rotate: -360 }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0 w-full h-full"
+          >
+            <div className="absolute top-1/2 right-0 w-2 h-2 -mr-1 -mt-1 rounded-full bg-accent shadow-[0_0_8px_rgba(236,72,153,0.8)]" />
+            <div className="absolute top-1/2 left-0 w-2 h-2 -ml-1 -mt-1 rounded-full bg-primary/60 shadow-[0_0_8px_rgba(34,211,238,0.6)]" />
+          </motion.div>
+
+          {/* Corner Accents */}
+          <div className="absolute -top-4 -left-4 w-8 h-8 border-t-2 border-l-2 border-primary rounded-tl-lg" />
+          <div className="absolute -top-4 -right-4 w-8 h-8 border-t-2 border-r-2 border-secondary rounded-tr-lg" />
+          <div className="absolute -bottom-4 -left-4 w-8 h-8 border-b-2 border-l-2 border-accent rounded-bl-lg" />
+          <div className="absolute -bottom-4 -right-4 w-8 h-8 border-b-2 border-r-2 border-primary rounded-br-lg" />
+
           <div className="relative z-10 rounded-full overflow-hidden border-4 border-primary/30 aspect-square max-w-md mx-auto group shadow-[0_0_60px_rgba(34,211,238,0.3)]">
             <img 
-              src="https://miaoda-conversation-file.s3cdn.medo.dev/user-9vd1llfieeps/conv-9vd2mv4ptpmo/20260225/file-9vfxjve004qo.png" 
+              src="https://miaoda-conversation-file.s3cdn.medo.dev/user-9vd1llfieeps/conv-9vd2mv4ptpmo/20260225/file-9vg1hxm3ycqo.png" 
               alt="Om Fukat - Software Engineer"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
             
             {/* Floating Tech Labels */}
             <motion.div 
