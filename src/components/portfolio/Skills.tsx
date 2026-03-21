@@ -13,25 +13,19 @@ const skillCategories = [
   {
     title: 'Frontend',
     icon: Layout,
-    skills: ['Bootstrap', 'HTML/CSS', 'Jetpack Compose', 'React 18', 'Streamlit', 'Tailwind CSS', 'Vite'],
+    skills: ['Bootstrap', 'HTML/CSS', 'React 18', 'Streamlit', 'Tailwind CSS', 'Vite'],
     color: 'text-cyan-400'
   },
   {
     title: 'Backend',
     icon: Database,
-    skills: ['FastAPI', 'MySQL', 'Node.js', 'pgvector', 'PostgreSQL', 'SQLite', 'Supabase'],
+    skills: ['FastAPI', 'MySQL', 'Node.js', 'pgvector', 'Supabase'],
     color: 'text-emerald-400'
-  },
-  {
-    title: 'AI/ML/DL',
-    icon: BrainCircuit,
-    skills: ['AWS Bedrock', 'Transformers', 'Keras', 'LangChain', 'Llama 3', 'NLTK', 'PyTorch', 'Qdrant', 'Scikit-learn', 'TensorFlow'],
-    color: 'text-violet-400'
   },
   {
     title: 'Tools & DevOps',
     icon: Wrench,
-    skills: ['BeautifulSoup', 'Docker', 'Librosa', 'OpenCV', 'PyMuPDF', 'Requests', 'Room DB', 'Terraform', 'Tesseract OCR'],
+    skills: ['BeautifulSoup', 'Docker', 'Librosa', 'OpenCV', 'PyMuPDF', 'Requests'],
     color: 'text-amber-400'
   },
   {
@@ -44,7 +38,7 @@ const skillCategories = [
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24 bg-background/50">
+    <section id="skills" className="py-24 bg-background/50 section-glow">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -66,7 +60,7 @@ export function Skills() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className="p-8 glass-card rounded-2xl border border-white/5 group hover:border-primary/30 transition-all duration-300"
+              className="p-8 glass-card card-hover rounded-2xl border border-white/5 group hover:border-primary/30 transition-all duration-300"
             >
               <div className="flex items-center gap-4 mb-6">
                 <div className={`p-3 rounded-xl bg-muted group-hover:bg-primary/10 transition-colors`}>

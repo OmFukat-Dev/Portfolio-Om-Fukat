@@ -11,7 +11,7 @@ const strengths = [
 
 export function About() {
   return (
-    <section id="about" className="py-24 bg-background relative overflow-hidden">
+    <section id="about" className="py-24 bg-background relative overflow-hidden section-glow">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -28,7 +28,7 @@ export function About() {
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
                 Motivated Full-Stack Software Engineer with hands-on experience building scalable web applications, 
-                AI-driven RAG systems, and deep learning models. I specialize in the intersection of 
+                deep learning models. I specialize in the intersection of 
                 modern web technologies and cutting-edge artificial intelligence.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -46,7 +46,7 @@ export function About() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 glass-card rounded-2xl group"
+                  className="p-6 glass-card card-hover rounded-2xl group"
                 >
                   <strength.icon className="w-10 h-10 text-primary mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="text-xl font-bold mb-2">{strength.title}</h3>
@@ -87,7 +87,6 @@ export function About() {
                     <div className="p-2 rounded bg-white/5 border border-white/5">React 18</div>
                     <div className="p-2 rounded bg-white/5 border border-white/5">FastAPI</div>
                     <div className="p-2 rounded bg-white/5 border border-white/5">PyTorch</div>
-                    <div className="p-2 rounded bg-white/5 border border-white/5">AWS ECS</div>
                   </div>
                   <p className="text-accent animate-pulse">{'>'} Waiting for user_action... _</p>
                 </div>

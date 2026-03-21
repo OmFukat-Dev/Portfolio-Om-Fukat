@@ -4,7 +4,10 @@ import { Hero } from '@/components/portfolio/Hero';
 import { About } from '@/components/portfolio/About';
 import { Education } from '@/components/portfolio/Education';
 import { Projects } from '@/components/portfolio/Projects';
+import { Certifications } from '@/components/portfolio/Certifications';
+import { GithubStats } from '@/components/portfolio/GithubStats';
 import { Skills } from '@/components/portfolio/Skills';
+import { Interests } from '@/components/portfolio/Interests';
 import { Contact } from '@/components/portfolio/Contact';
 import { Footer } from '@/components/layout/Footer';
 
@@ -18,7 +21,10 @@ export default function Home() {
         <About />
         <Education />
         <Projects />
+        <Certifications />
+        <GithubStats />
         <Skills />
+        <Interests />
         <Contact />
       </main>
 

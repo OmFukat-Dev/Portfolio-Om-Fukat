@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f20" />
+      <stop offset="1" stop-color="#07142a" />
+    </linearGradient>
+    <linearGradient id="ai" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a855f7" />
+      <stop offset="1" stop-color="#22d3ee" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)" />
+  <circle cx="960" cy="140" r="190" fill="#a855f7" opacity="0.1" />
+  <circle cx="220" cy="640" r="210" fill="#22d3ee" opacity="0.08" />
+
+  <g>
+    <rect x="160" y="190" width="880" height="420" rx="30" fill="#0f172a" stroke="#1f2937" />
+    <rect x="220" y="240" width="360" height="260" rx="24" fill="#0b1220" stroke="#1f2937" />
+    <rect x="620" y="240" width="320" height="48" rx="20" fill="url(#ai)" />
+    <rect x="620" y="310" width="260" height="14" rx="7" fill="#94a3b8" opacity="0.6" />
+    <rect x="620" y="340" width="220" height="14" rx="7" fill="#94a3b8" opacity="0.4" />
+  </g>
+
+  <g>
+    <circle cx="400" cy="370" r="80" fill="none" stroke="#a855f7" stroke-width="6" opacity="0.8" />
+    <circle cx="400" cy="370" r="48" fill="#22d3ee" opacity="0.2" />
+    <circle cx="400" cy="370" r="18" fill="#a855f7" opacity="0.6" />
+  </g>
+
+  <text x="140" y="140" fill="#e2e8f0" font-family="'Space Grotesk', sans-serif" font-size="32" letter-spacing="2">MULTI-MODAL ANALYZER</text>
+  <text x="140" y="170" fill="#94a3b8" font-family="'Sora', sans-serif" font-size="16">Vision, audio, and text fusion</text>
+</svg>

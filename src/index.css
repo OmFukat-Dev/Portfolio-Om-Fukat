@@ -1,4 +1,6 @@
 /* stylelint-disable */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -64,7 +66,19 @@
   }
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary;
+    font-family: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(circle at top, hsl(var(--primary) / 0.12), transparent 48%),
+      radial-gradient(circle at 20% 20%, hsl(var(--secondary) / 0.1), transparent 45%),
+      radial-gradient(circle at 80% 10%, hsl(var(--accent) / 0.08), transparent 35%);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: -0.02em;
+  }
+  section {
+    scroll-margin-top: 96px;
   }
 }
 
@@ -90,6 +104,28 @@
     background-size: 200% auto;
   }
 
+  .card-hover {
+    @apply transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.35)];
+  }
+
+  .section-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .section-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 10% 10%, hsl(var(--primary) / 0.08), transparent 40%),
+      radial-gradient(circle at 90% 0%, hsl(var(--secondary) / 0.06), transparent 35%);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  .pulse-orb {
+    animation: pulse-orb 6s ease-in-out infinite;
+  }
+
   @keyframes gradient {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
@@ -102,5 +138,10 @@
 
   .hero-glow {
     background: radial-gradient(circle at center, hsl(var(--primary) / 0.15) 0%, transparent 70%);
+  }
+
+  @keyframes pulse-orb {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(-12px); opacity: 1; }
   }
 }

@@ -1,6 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { Gamepad2, Github, Linkedin, Mail, Twitter } from 'lucide-react';
+import { Gamepad2, Github, Linkedin, Mail } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -20,11 +19,8 @@ export function Footer() {
               <a href="https://github.com/OmFukat-Dev" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-muted hover:bg-primary/20 hover:text-primary transition-all">
                 <Github className="w-5 h-5" />
               </a>
-              <a href="#" className="p-3 rounded-full bg-muted hover:bg-primary/20 hover:text-primary transition-all">
+              <a href="https://www.linkedin.com/in/om-fukat-dev" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-muted hover:bg-primary/20 hover:text-primary transition-all">
                 <Linkedin className="w-5 h-5" />
-              </a>
-              <a href="#" className="p-3 rounded-full bg-muted hover:bg-primary/20 hover:text-primary transition-all">
-                <Twitter className="w-5 h-5" />
               </a>
               <a href="mailto:omfukat28@gmail.com" className="p-3 rounded-full bg-muted hover:bg-primary/20 hover:text-primary transition-all">
                 <Mail className="w-5 h-5" />
@@ -35,7 +31,7 @@ export function Footer() {
           <div className="space-y-6">
             <h3 className="text-lg font-bold">Quick Links</h3>
             <ul className="space-y-4">
-              {['About', 'Education', 'Projects', 'Skills', 'Contact'].map((item) => (
+              {['About', 'Education', 'Projects', 'Certifications', 'GitHub', 'Skills', 'Interests', 'Contact'].map((item) => (
                 <li key={item}>
                   <a href={`#${item.toLowerCase()}`} className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary/30 group-hover:bg-primary transition-colors" />
@@ -60,7 +56,7 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <p>© 2026 Om Fukat. Built with React & Neon Vibes.</p>
+          <p>(c) 2026 Om Fukat. Built with React & Neon Vibes.</p>
           <div className="flex gap-8">
             <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>

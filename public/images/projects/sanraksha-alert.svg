@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f1a" />
+      <stop offset="1" stop-color="#190b1a" />
+    </linearGradient>
+    <linearGradient id="alert" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee" />
+      <stop offset="1" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)" />
+  <circle cx="220" cy="140" r="150" fill="#22d3ee" opacity="0.1" />
+  <circle cx="980" cy="620" r="210" fill="#ec4899" opacity="0.1" />
+
+  <rect x="380" y="130" width="440" height="540" rx="44" fill="#0f172a" stroke="#1f2937" />
+  <rect x="410" y="200" width="380" height="340" rx="28" fill="#0b1220" stroke="#1f2937" />
+  <rect x="450" y="560" width="300" height="48" rx="24" fill="url(#alert)" />
+
+  <g>
+    <circle cx="600" cy="350" r="90" fill="none" stroke="url(#alert)" stroke-width="8" />
+    <path d="M600 300 L640 380 L560 380 Z" fill="#22d3ee" />
+    <circle cx="600" cy="400" r="10" fill="#ec4899" />
+  </g>
+
+  <text x="120" y="120" fill="#e2e8f0" font-family="'Space Grotesk', sans-serif" font-size="32" letter-spacing="2">SANRAKSHA ALERT</text>
+  <text x="120" y="150" fill="#94a3b8" font-family="'Sora', sans-serif" font-size="16">Emergency safety automation</text>
+</svg>

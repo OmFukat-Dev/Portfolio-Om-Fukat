@@ -1,9 +1,21 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { Mail, Phone, MapPin, Github, Linkedin, Send, MessageSquare } from 'lucide-react';
+import { Mail, Phone, MapPin, Github, Linkedin, Send, MessageSquare, AlertCircle } from 'lucide-react';
+import { z } from 'zod';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import {
+  Form,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormMessage,
+} from '@/components/ui/form';
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: 'omfukat28@gmail.com', href: 'mailto:omfukat28@gmail.com' },
@@ -12,9 +24,111 @@ const contactInfo = [
   { icon: MapPin, label: 'Location', value: 'Nagpur, Maharashtra', href: '#' },
 ];
 
+const formSchema = z.object({
+  name: z.string().min(2, 'Please enter your full name.'),
+  email: z.string().email('Please provide a valid email address.'),
+  subject: z.string().min(3, 'Please add a short subject.'),
+  message: z.string().min(10, 'Message should be at least 10 characters long.'),
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+type StatusState = {
+  type: 'success' | 'error';
+  message: string;
+  fallbackUrl?: string;
+} | null;
+
+const buildMailto = (values: FormValues) => {
+  const params = new URLSearchParams({
+    subject: values.subject,
+    body: `Name: ${values.name}\nEmail: ${values.email}\n\n${values.message}`,
+  });
+
+  return `mailto:omfukat28@gmail.com?${params.toString()}`;
+};
+
 export function Contact() {
+  const [status, setStatus] = useState<StatusState>(null);
+
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      subject: '',
+      message: '',
+    },
+    mode: 'onTouched',
+  });
+
+  const emailConfig = useMemo(() => {
+    return {
+      serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+      receiver: import.meta.env.VITE_CONTACT_RECEIVER || 'omfukat28@gmail.com',
+    };
+  }, []);
+
+const onSubmit = async (values: FormValues) => {
+    setStatus(null);
+
+    if (!emailConfig.serviceId || !emailConfig.templateId || !emailConfig.publicKey) {
+      const fallbackUrl = buildMailto(values);
+      setStatus({
+        type: 'error',
+        message: 'Email service is not configured yet. Please use the direct email option below.',
+        fallbackUrl,
+      });
+      toast.error('Email service not configured. Use direct email instead.');
+      return;
+    }
+
+    try {
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          service_id: emailConfig.serviceId,
+          template_id: emailConfig.templateId,
+          user_id: emailConfig.publicKey,
+          template_params: {
+            from_name: values.name,
+            from_email: values.email,
+            reply_to: values.email,
+            subject: values.subject,
+            message: values.message,
+            to_email: emailConfig.receiver,
+          },
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('EmailJS request failed');
+      }
+
+      setStatus({
+        type: 'success',
+        message: 'Message sent successfully. I will get back to you soon!',
+      });
+      toast.success('Message sent successfully!');
+      form.reset();
+    } catch (error) {
+      const fallbackUrl = buildMailto(values);
+      setStatus({
+        type: 'error',
+        message: 'Something went wrong while sending. Please use the direct email option below.',
+        fallbackUrl,
+      });
+      toast.error('Message failed. Use direct email instead.');
+    }
+  };
+
   return (
-    <section id="contact" className="py-24 bg-background relative overflow-hidden">
+    <section id="contact" className="py-24 bg-background relative overflow-hidden section-glow">
       <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -64,13 +178,27 @@ export function Contact() {
             <div className="space-y-6">
               <h3 className="text-2xl font-bold">Social Connection</h3>
               <div className="flex gap-4">
-                <Button size="lg" variant="outline" className="rounded-2xl border-border hover:bg-muted group">
-                  <Linkedin className="w-5 h-5 mr-2" />
-                  LinkedIn
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="rounded-2xl border-border hover:bg-muted group"
+                  asChild
+                >
+                  <a href="https://www.linkedin.com/in/om-fukat-dev" target="_blank" rel="noopener noreferrer">
+                    <Linkedin className="w-5 h-5 mr-2" />
+                    LinkedIn
+                  </a>
                 </Button>
-                <Button size="lg" variant="outline" className="rounded-2xl border-border hover:bg-muted group">
-                  <Github className="w-5 h-5 mr-2" />
-                  Follow Me
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="rounded-2xl border-border hover:bg-muted group"
+                  asChild
+                >
+                  <a href="https://github.com/OmFukat-Dev" target="_blank" rel="noopener noreferrer">
+                    <Github className="w-5 h-5 mr-2" />
+                    Follow Me
+                  </a>
                 </Button>
               </div>
             </div>
@@ -80,39 +208,125 @@ export function Contact() {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="glass-card p-8 rounded-[2rem] border-white/5 relative"
+            className="glass-card card-hover p-8 rounded-[2rem] border-white/5 relative"
           >
             <div className="absolute top-0 right-0 p-8">
               <Send className="w-12 h-12 text-primary opacity-20" />
             </div>
             
-            <form className="space-y-6 pt-8">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-sm font-medium pl-1">Name</label>
-                  <Input placeholder="Master Chief" className="bg-muted border-transparent focus:border-primary rounded-xl py-6" />
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="pl-1">Name</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="Master Chief"
+                            className="bg-muted border-transparent focus:border-primary rounded-xl py-6"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="pl-1">Email</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="email"
+                            placeholder="john@unsc.com"
+                            className="bg-muted border-transparent focus:border-primary rounded-xl py-6"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium pl-1">Email</label>
-                  <Input type="email" placeholder="john@unsc.com" className="bg-muted border-transparent focus:border-primary rounded-xl py-6" />
-                </div>
-              </div>
-              
-              <div className="space-y-2">
-                <label className="text-sm font-medium pl-1">Subject</label>
-                <Input placeholder="Mission: Innovation" className="bg-muted border-transparent focus:border-primary rounded-xl py-6" />
-              </div>
-              
-              <div className="space-y-2">
-                <label className="text-sm font-medium pl-1">Message</label>
-                <Textarea placeholder="How can we build something amazing together?" className="bg-muted border-transparent focus:border-primary rounded-xl min-h-[160px] resize-none" />
-              </div>
-              
-              <Button size="lg" className="w-full gaming-gradient py-6 rounded-xl font-bold group">
-                Send Transmission
-                <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </Button>
-            </form>
+
+                <FormField
+                  control={form.control}
+                  name="subject"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="pl-1">Subject</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Mission: Innovation"
+                          className="bg-muted border-transparent focus:border-primary rounded-xl py-6"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="pl-1">Message</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="How can we build something amazing together?"
+                          className="bg-muted border-transparent focus:border-primary rounded-xl min-h-[160px] resize-none"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {status && (
+                  <div
+                    className={`rounded-xl border p-4 text-sm flex items-start gap-3 ${
+                      status.type === 'success'
+                        ? 'border-primary/40 bg-primary/10 text-primary'
+                        : 'border-destructive/40 bg-destructive/10 text-destructive'
+                    }`}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <AlertCircle className="w-5 h-5 mt-0.5" />
+                    <div className="space-y-2">
+                      <p>{status.message}</p>
+                      {status.fallbackUrl && (
+                        <a
+                          href={status.fallbackUrl}
+                          className="inline-flex items-center text-sm font-semibold text-primary hover:underline"
+                        >
+                          Send direct email
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <Button
+                  size="lg"
+                  type="submit"
+                  disabled={form.formState.isSubmitting}
+                  className="w-full gaming-gradient py-6 rounded-xl font-bold group"
+                >
+                  {form.formState.isSubmitting ? 'Sending...' : 'Send Transmission'}
+                  <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                </Button>
+              </form>
+            </Form>
           </motion.div>
         </div>
       </div>

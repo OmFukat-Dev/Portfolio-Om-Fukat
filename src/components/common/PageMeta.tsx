@@ -1,5 +1,6 @@
 import { HelmetProvider, Helmet } from "react-helmet-async";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ThemeProvider } from "next-themes";
 
 const PageMeta = ({
   title,
@@ -16,9 +17,11 @@ const PageMeta = ({
 
 export const AppWrapper = ({ children }: { children: React.ReactNode }) => (
   <HelmetProvider>
-    <TooltipProvider>
-      {children}
-    </TooltipProvider>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <TooltipProvider>
+        {children}
+      </TooltipProvider>
+    </ThemeProvider>
   </HelmetProvider>
 );
 

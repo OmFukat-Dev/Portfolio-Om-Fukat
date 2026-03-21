@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020" />
+      <stop offset="1" stop-color="#061827" />
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee" />
+      <stop offset="1" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)" />
+  <circle cx="200" cy="160" r="140" fill="#22d3ee" opacity="0.15" />
+  <circle cx="980" cy="120" r="180" fill="#a855f7" opacity="0.12" />
+  <circle cx="980" cy="640" r="240" fill="#ec4899" opacity="0.08" />
+
+  <g opacity="0.9">
+    <rect x="120" y="210" width="960" height="380" rx="28" fill="#0f172a" stroke="#1f2937" />
+    <rect x="160" y="250" width="320" height="20" rx="10" fill="#22d3ee" opacity="0.8" />
+    <rect x="160" y="290" width="540" height="12" rx="6" fill="#94a3b8" opacity="0.7" />
+    <rect x="160" y="320" width="480" height="12" rx="6" fill="#94a3b8" opacity="0.5" />
+    <rect x="160" y="360" width="240" height="12" rx="6" fill="#94a3b8" opacity="0.4" />
+  </g>
+
+  <g>
+    <circle cx="770" cy="420" r="120" fill="none" stroke="url(#glow)" stroke-width="6" />
+    <circle cx="770" cy="420" r="80" fill="none" stroke="#22d3ee" stroke-width="4" opacity="0.7" />
+    <circle cx="770" cy="420" r="40" fill="#22d3ee" opacity="0.3" />
+  </g>
+
+  <g fill="#22d3ee" opacity="0.7">
+    <rect x="200" y="520" width="140" height="12" rx="6" />
+    <rect x="360" y="520" width="140" height="12" rx="6" />
+    <rect x="520" y="520" width="140" height="12" rx="6" />
+  </g>
+
+  <text x="120" y="140" fill="#e2e8f0" font-family="'Space Grotesk', sans-serif" font-size="32" letter-spacing="2">AI KNOWLEDGE HUB</text>
+  <text x="120" y="170" fill="#94a3b8" font-family="'Sora', sans-serif" font-size="16">RAG, Vector Search, Private Q&amp;A</text>
+</svg>

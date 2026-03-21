@@ -14,7 +14,7 @@ const education = [
   },
   {
     degree: 'Higher Secondary Certificate',
-    institution: 'Kurveys New Mode High School Jr. College',
+    institution: 'Kurveys New Model High School Jr. College',
     period: '01/2021 - 01/2022',
     location: 'Nagpur',
     description: 'Advanced studies in Science and Mathematics.',
@@ -32,9 +32,14 @@ const education = [
   }
 ];
 
+const achievements = [
+  'Top 10 in university academics in 5th semester',
+  'Top 20 in university academics in 3rd semester',
+];
+
 export function Education() {
   return (
-    <section id="education" className="py-24 bg-background/50 relative">
+    <section id="education" className="py-24 bg-background/50 relative section-glow">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -100,6 +105,23 @@ export function Education() {
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-16 glass-card card-hover rounded-2xl p-8 border border-white/5"
+        >
+          <h3 className="text-2xl font-bold mb-6">Academic Highlights</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {achievements.map((item) => (
+              <div key={item} className="p-5 rounded-xl bg-muted/60 border border-white/5 flex items-start gap-3">
+                <span className="mt-1 w-2.5 h-2.5 rounded-full bg-primary" />
+                <p className="text-muted-foreground">{item}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

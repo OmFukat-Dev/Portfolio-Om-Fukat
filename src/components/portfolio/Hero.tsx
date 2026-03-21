@@ -8,8 +8,8 @@ export function Hero() {
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-background">
       {/* Background Effects */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] animate-pulse-slow" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse pulse-orb" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] animate-pulse-slow pulse-orb" />
       </div>
 
       {/* Main Content */}
@@ -34,13 +34,17 @@ export function Hero() {
           </p>
 
           <div className="flex flex-wrap gap-4 pt-4">
-            <Button size="lg" className="gaming-gradient hover:opacity-90 shadow-lg shadow-primary/20 group">
-              View Projects
-              <ExternalLink className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <Button size="lg" className="gaming-gradient hover:opacity-90 shadow-lg shadow-primary/20 group" asChild>
+              <a href="#projects">
+                View Projects
+                <ExternalLink className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
             </Button>
-            <Button size="lg" variant="outline" className="border-border hover:bg-muted group">
-              Contact Me
-              <Mail className="ml-2 w-4 h-4 group-hover:scale-110 transition-transform" />
+            <Button size="lg" variant="outline" className="border-border hover:bg-muted group" asChild>
+              <a href="#contact">
+                Contact Me
+                <Mail className="ml-2 w-4 h-4 group-hover:scale-110 transition-transform" />
+              </a>
             </Button>
           </div>
 
@@ -98,6 +102,8 @@ export function Hero() {
             <img 
               src="https://miaoda-conversation-file.s3cdn.medo.dev/user-9vd1llfieeps/conv-9vd2mv4ptpmo/20260225/file-9vg1hxm3ycqo.png" 
               alt="Om Fukat - Software Engineer"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />

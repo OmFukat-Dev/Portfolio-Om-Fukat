@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Gamepad2, Code2, User, BookOpen, Layers, Mail } from 'lucide-react';
+import { Menu, X, Gamepad2, Code2, User, BookOpen, Layers, Mail, Award, Github, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -8,7 +8,10 @@ const navItems = [
   { name: 'About', href: '#about', icon: User },
   { name: 'Education', href: '#education', icon: BookOpen },
   { name: 'Projects', href: '#projects', icon: Layers },
+  { name: 'Certifications', href: '#certifications', icon: Award },
+  { name: 'GitHub', href: '#github', icon: Github },
   { name: 'Skills', href: '#skills', icon: Code2 },
+  { name: 'Interests', href: '#interests', icon: Heart },
   { name: 'Contact', href: '#contact', icon: Mail },
 ];
 
@@ -57,8 +60,14 @@ export function Navbar() {
               {item.name}
             </motion.a>
           ))}
-          <Button variant="default" className="ml-4 gaming-gradient border-none hover:opacity-90 transition-opacity">
-            Resume
+          <Button
+            asChild
+            variant="default"
+            className="ml-4 gaming-gradient border-none hover:opacity-90 transition-opacity"
+          >
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+              Resume
+            </a>
           </Button>
         </div>
 
@@ -96,7 +105,11 @@ export function Navbar() {
                   <span className="font-medium">{item.name}</span>
                 </a>
               ))}
-              <Button className="mt-2 gaming-gradient w-full">Resume</Button>
+              <Button asChild className="mt-2 gaming-gradient w-full">
+                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                  Resume
+                </a>
+              </Button>
             </div>
           </motion.div>
         )}
